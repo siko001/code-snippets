@@ -16,6 +16,12 @@ export default function ServerPage() {
   return (
     <div className="w-full">
       <ServerSnippets />
+      <footer className="mx-auto mt-10 max-w-4xl text-center text-sm leading-7">
+        Snippets collected by{" "}
+        <a className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4" href="https://neilmallia.com/">Neil Mallia</a>,
+        co-founder of{" "}
+        <a className="font-semibold underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4" href="https://atxdigital.mt/">ATX Digital</a>.
+      </footer>
 
 
       {/* <div className="mt-40">
