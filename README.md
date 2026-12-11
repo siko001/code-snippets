@@ -1,36 +1,15 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Dev Snippets
 
-## Getting Started
+A browser-based command library for developers. Search by task or executable, choose a snippet, fill in its parameters and copy the output. The site generates text for the user to run in the indicated shell, SQL client or project file.
 
-First, run the development server:
+Project profiles store reusable host, path, branch and database settings on the current browser. Bookmarks, the IDs of recently copied snippets and personal shell templates are also saved locally. Form drafts are kept in memory. WP-CLI commands support a server shell or a complete SSH command from a local machine.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Development
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Use Node.js 22 or newer and install the locked dependencies with `npm ci`. Start the site with `npm run dev`. Run `npm test`, `npm run lint` and `npm run build` before publishing. The main branch is connected to the existing Vercel deployment.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Maintain the library
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The modules in `src/catalog` define each snippet’s stable ID, category, searchable title, description, fields, optional usage notes and output builder. The builder receives validated string values. Use the shell or SQL quoting helpers for the appropriate argument type and supply a validation message for unsupported input. Choose a stable ID because bookmarks and deep links use it. Add aliases for incoming links in `src/workspace/legacy.mjs`.
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The shared workspace in `src/workspace` renders the library, handles browser storage and builds previews. Personal templates use `{{field_name}}` for each shell argument and can be created, edited and deleted from My snippets.
